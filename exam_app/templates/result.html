@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Result — {{ result.exam.title }}{% endblock %}
+
+{% block content %}
+
+<style>
+.result-wrapper {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.result-card {
+    border-radius: 20px;
+    padding: 40px;
+    background: #ffffff;
+    box-shadow: 0px 6px 30px rgba(0,0,0,0.10);
+    transition: 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 12px 40px rgba(0,0,0,0.15);
+}
+
+/* Score Ring */
+.score-ring {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(#0d6efd {{ result.score }}%, #e9ecef {{ result.score }}%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+.score-ring-inner {
+    width: 120px;
+    height: 120px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    font-weight: 800;
+    color: #0d6efd;
+}
+
+/* Grade Badge */
+.grade-badge {
+    padding: 8px 18px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.grade-A { background: #c7f9cc; color: #0b8a1f; }
+.grade-B { background: #fff3cd; color: #b68a00; }
+.grade-C { background: #ffe0df; color: #b72323; }
+
+.stats-box {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 5px solid #0d6efd;
+}
+
+.stats-box strong { color: #0d6efd; }
+
+.share-btn {
+    border-radius: 50px;
+    padding: 10px 24px;
+}
+</style>
+
+<div class="result-wrapper">
+    <div class="result-card">
+
+        <h2 class="mb-3 fw-bold">
+            📊 Exam Result – <span class="text-primary">{{ result.exam.title }}</span>
+        </h2>
+
+        <hr>
+
+        <div class="my-4 text-center">
+            <div class="score-ring">
+                <div class="score-ring-inner">
+                    {{ result.score }}%
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3 mb-4">
+            {% if result.score >= 90 %}
+                <span class="grade-badge grade-A">Outstanding (A+)</span>
+            {% elif result.score >= 75 %}
+                <span class="grade-badge grade-A">Excellent (A)</span>
+            {% elif result.score >= 50 %}
+                <span class="grade-badge grade-B">Good (B)</span>
+            {% else %}
+                <span class="grade-badge grade-C">Needs Improvement (C)</span>
+            {% endif %}
+        </div>
+
+        <div class="stats-box mt-4">
+            <p><strong>Total Questions:</strong> {{ result.total_questions }}</p>
+            <p><strong>Correct Answers:</strong> {{ result.correct }}</p>
+            <p><strong>Wrong Answers:</strong> {{ result.wrong }}</p>
+        </div>
+
+        <div class="mt-4">
+            <label class="fw-bold">Your Performance</label>
+            <div class="progress mt-2" style="height: 18px; border-radius: 12px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                     role="progressbar"
+                     style="width: {{ result.score }}%;"
+                     aria-valuenow="{{ result.score }}" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex flex-wrap gap-3">
+            <a href="{% url 'dashboard' %}" class="btn btn-primary px-4">⬅ Back to Dashboard</a>
+
+            <a href="{% url 'exam_start' result.exam.id %}" class="btn btn-outline-secondary px-4">🔁 Retake Exam</a>
+
+            <button onclick="shareResult()" class="btn btn-success px-4 share-btn">
+                📤 Share Result
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FULL SHARE FUNCTIONALITY -->
+<script>
+function shareResult() {
+
+    const score = "{{ result.score }}";
+    const exam = "{{ result.exam.title }}";
+
+    const text = `I scored ${score}% in the ${exam} exam! 🔥📚`;
+
+    navigator.clipboard.writeText(text); // Copy
+
+    const whatsapp = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    const facebook = `https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(text)}`;
+    const twitter = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    const email = `mailto:?subject=My Exam Result&body=${encodeURIComponent(text)}`;
+
+    const popup = document.createElement("div");
+    popup.style.position = "fixed";
+    popup.style.top = "0";
+    popup.style.left = "0";
+    popup.style.width = "100%";
+    popup.style.height = "100%";
+    popup.style.background = "rgba(0,0,0,0.7)";
+    popup.style.display = "flex";
+    popup.style.justifyContent = "center";
+    popup.style.alignItems = "center";
+    popup.style.zIndex = "9999";
+
+    popup.innerHTML = `
+        <div style="background:white; padding:25px; width:300px; 
+                    border-radius:15px; text-align:center; box-shadow:0px 4px 20px rgba(0,0,0,0.3);">
+            <h5 class="fw-bold mb-3">Share Result</h5>
+
+            <a href="${whatsapp}" target="_blank" class="btn btn-success w-100 mb-2">WhatsApp</a>
+            <a href="${facebook}" target="_blank" class="btn btn-primary w-100 mb-2">Facebook</a>
+            <a href="${twitter}" target="_blank" class="btn btn-info w-100 mb-2">Twitter (X)</a>
+            <a href="${email}" class="btn btn-dark w-100 mb-2">Email</a>
+
+            <button onclick="this.parentElement.parentElement.remove()" class="btn btn-danger w-100">
+                Close
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(popup);
+}
+</script>
+
+{% endblock %}
+
+
+

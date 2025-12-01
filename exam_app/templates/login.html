@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Login — Online Exam{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Page background */
+    .login-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #4b79a1, #283e51);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 0;
+    }
+
+    /* Glass login box */
+    .login-box {
+        width: 380px;
+        padding: 35px;
+        background: rgba(255, 255, 255, 0.13);
+        border-radius: 18px;
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+    }
+
+    .login-box h3 {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    /* Input design */
+    .form-control {
+        background: rgba(255,255,255,0.25) !important;
+        border: none !important;
+        color: #fff !important;
+        padding: 10px 12px;
+        border-radius: 8px;
+    }
+
+    .form-control::placeholder {
+        color: #eaeaea;
+    }
+
+    /* Button style */
+    .btn-custom {
+        background: #ffffff;
+        color: #283e51;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+
+    .btn-custom:hover {
+        background: #e0e0e0;
+    }
+</style>
+
+
+<div class="login-page">
+    <div class="login-box">
+
+        <h3 class="text-center mb-4">Login to Exam Portal</h3>
+
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="alert alert-danger py-2 text-center">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="email" name="email" class="form-control mb-3"
+                   placeholder="Enter Email" required>
+
+            <input type="password" name="password" class="form-control mb-3"
+                   placeholder="Enter Password" required>
+
+            <button class="btn btn-custom w-100 py-2">Login</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+

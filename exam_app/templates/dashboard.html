@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Online Exam{% endblock %}
+{% block content %}
+
+<style>
+    /* PAGE HEADER */
+    .page-header {
+        background: linear-gradient(135deg, #4b79ff, #6bd0ff);
+        padding: 25px 30px;
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .exam-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+        transition: 0.35s ease;
+        border-radius: 18px;
+        border: 2px solid rgb(228, 111, 9);
+    }
+
+    .exam-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .exam-title {
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    .detail-line {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .desc-box {
+        background: #f7f9ff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        border-left: 4px solid #4b79ff;
+    }
+
+    .btn-start {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px;
+        font-size: 15px;
+    }
+
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-header d-flex justify-content-between align-items-center mt-3 mb-4">
+    <h2 class="fw-bold mb-0">Available Exams</h2>
+    <a href="{% url 'logout' %}" class="btn btn-light fw-semibold px-4 py-2" style="border-radius:12px;">
+        Logout
+    </a>
+</div>
+
+<div class="row g-4">
+
+    {% for exam in exams %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card exam-card shadow-sm h-100 p-3">
+
+            <div class="card-body d-flex flex-column justify-content-between">
+
+                <div>
+                    <h4 class="exam-title">{{ exam.title }}</h4>
+
+                    <p class="detail-line mb-1">
+                        ⏳ <strong>Duration:</strong> {{ exam.duration }} minutes
+                    </p>
+
+                    <p class="detail-line mb-2">
+                        ❓ <strong>Total Questions:</strong> {{ exam.questions.count }}
+                    </p>
+
+                    <!-- AUTO GENERATED DESCRIPTIONS -->
+                    <div class="desc-box">
+
+                        {% if "HTML" in exam.title %}
+                            • Learn structure of webpages<br>
+                            • Tags, forms, elements<br>
+                            • Semantic markup<br>
+                            • Build clean UI designs
+
+                        {% elif "Python" in exam.title %}
+                            • Variables & data types<br>
+                            • Loops & conditions<br>
+                            • Functions & modules<br>
+                            • Coding logic practice
+
+                        {% elif "Java" in exam.title %}
+                            • OOP basics<br>
+                            • Inheritance & classes<br>
+                            • Methods & polymorphism<br>
+                            • Real coding tasks
+
+                        {% elif "React" in exam.title %}
+                            • Components & props<br>
+                            • Hooks & state mgmt<br>
+                            • JSX UI rendering<br>
+                            • SPA logic building
+
+                        {% elif "SQL" in exam.title %}
+                            • Database basics<br>
+                            • SELECT queries<br>
+                            • Joins & grouping<br>
+                            • Data handling practice
+
+                        {% elif "Web" in exam.title or "Development" in exam.title %}
+                            • Frontend + Backend<br>
+                            • Responsive layouts<br>
+                            • Client-server workflow<br>
+                            • Modern dev practices
+
+                        {% else %}
+                            • Subject fundamentals<br>
+                            • Core exam concepts<br>
+                            • Key learning points<br>
+                            • Practice-based tasks
+                        {% endif %}
+                    </div>
+                </div>
+
+                <a href="{% url 'exam_start' exam.id %}" class="btn btn-success btn-start mt-3 w-100">
+                    🚀 Start Exam
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center shadow-sm py-4 rounded-4">
+            No exams are currently available.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Start Exam — {{ exam.title }}{% endblock %}
+
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #1c3c72, #2a5298);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .exam-card {
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(15px);
+    border-left: 8px solid #0d6efd;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  }
+
+  .exam-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  }
+
+  .exam-header {
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    padding: 30px 25px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .exam-icon {
+    font-size: 60px;
+    opacity: 0.9;
+  }
+
+  .info-section {
+    padding: 30px;
+    color: #fff;
+  }
+
+  .info-section h5 {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #0dcaf0;
+  }
+
+  .exam-detail p {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .proctor-warning {
+    background: rgba(255, 193, 7, 0.15);
+    border-left: 6px solid #ffc107;
+    padding: 15px 20px;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    margin: 20px 0;
+  }
+
+  .proctor-warning ul li {
+    margin-bottom: 6px;
+  }
+
+  .btn-start {
+    background: #0dcaf0;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px 35px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  }
+
+  .btn-start:hover {
+    background: #0bb3d6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  }
+
+  .btn-back {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 12px 35px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-back:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: #0dcaf0;
+    color: #0dcaf0;
+  }
+
+  @media (max-width: 768px) {
+    .exam-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 15px;
+    }
+
+    .d-flex button {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+</style>
+
+<div class="container mt-5">
+  <div class="card exam-card shadow">
+
+    <!-- HEADER SECTION -->
+    <div class="exam-header">
+      <div>
+        <i class="bi bi-journal-check exam-icon"></i>
+      </div>
+      <div>
+        <h2 class="m-0">{{ exam.title }}</h2>
+        <p class="m-0">Get ready! Ensure all conditions before starting.</p>
+      </div>
+    </div>
+
+    <!-- BODY SECTION -->
+    <div class="info-section">
+
+      <h5>📌 Exam Details</h5>
+      <div class="exam-detail">
+        <p><strong>Duration:</strong> {{ exam.duration }} minutes</p>
+        <p><strong>Total Questions:</strong> {{ exam.questions.count }}</p>
+      </div>
+
+      <div class="proctor-warning">
+        <strong>⚠ AI Proctoring Enabled:</strong>
+        <ul>
+          <li>Face must be clearly visible</li>
+          <li>No one else should be in the frame</li>
+          <li>Ensure proper lighting</li>
+        </ul>
+      </div>
+
+      <h5>💡 Pre-Exam Checklist</h5>
+      <ul>
+        <li>Stable internet connection</li>
+        <li>Quiet and distraction-free environment</li>
+        <li>Charged device or connected to power</li>
+      </ul>
+
+      <div class="d-flex mt-4 gap-3">
+        <a href="{% url 'exam_write' exam.id %}" class="btn btn-start">Start Exam</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-back">Back</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

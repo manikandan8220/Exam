@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}Exam Overview{% endblock %}
+
+{% block content %}
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+    .left-border {
+        border-left: 16px solid #0d6efd;
+    }
+
+    .section-box {
+        background: #f8faff;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #e4ecf7;
+        transition: 0.3s;
+    }
+
+    .section-box:hover {
+        background: #eef4ff;
+        transform: translateY(-3px);
+    }
+
+    .heading-icon {
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+
+    /* FIXED GRADIENT BORDER WITH RADIUS */
+    .gradient-border {
+        padding: 25px;
+        background: 
+            linear-gradient(white, white) padding-box,
+            linear-gradient(180deg, #2da7af, #6610f2) border-box;
+        border-left: 26px solid transparent;
+        border-bottom-left-radius: 33%;
+        border-top-left-radius: 35%;
+        border-radius: 30px;
+    }
+</style>
+
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-5 gradient-border" style="border-radius: 22px;">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h2 style="color: #ff8800;" class="fw-bold ">
+                🎓 Online Examination Portal
+            </h2>
+            <p style="font-style: italic; color: rgb(14, 95, 130);font-size: 22px;">
+                A secure, AI-powered proctored examination system for safe and fair student assessments.
+            </p>
+        </div>
+
+        <hr>
+
+        <!-- General Instructions -->
+        <div class="section-box mt-4">
+          <h4 class="fw-bold" style="color: rgb(14, 95, 130); border-bottom: 3px solid rgb(14, 95, 130); display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons heading-icon">info</span>
+            General Instructions
+        </h4>
+
+            <ul class="mt-3">
+                <li>Do not refresh or close the exam window during the test.</li>
+                <li>Your webcam must remain active at all times.</li>
+                <li>AI-based multiple-person detection is enabled.</li>
+                <li>Every question must be attempted before submission.</li>
+                <li>Ensure your internet connection is stable.</li>
+            </ul>
+        </div>
+
+        <!-- Environment -->
+        <div class="section-box mt-4">
+           <h4 class="fw-bold" style="color: rgb(14, 95, 130); border-bottom: 3px solid rgb(25, 135, 84); display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-success heading-icon">laptop</span>
+            Required Environment
+        </h4>
+
+            <ul class="mt-3">
+                <li>Quiet room with zero disturbances.</li>
+                <li>Proper lighting for clear face visibility.</li>
+                <li>Working microphone & webcam.</li>
+                <li>No external books, devices, or dual screens.</li>
+            </ul>
+        </div>
+
+        <!-- Exam Tips -->
+        <div class="section-box mt-4">
+          <h4 class="fw-bold" style="color: rgb(14, 95, 130); border-bottom: 3px solid rgb(255, 193, 7); display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-warning heading-icon">lightbulb</span>
+            Smart Exam Tips
+        </h4>
+
+            <ul class="mt-3">
+                <li>Read every question fully before answering.</li>
+                <li>Watch the exam timer and manage time wisely.</li>
+                <li>Flag questions if review option is available.</li>
+                <li>Stay relaxed and answer step-by-step.</li>
+            </ul>
+        </div>
+
+        <!-- Warnings -->
+        <div class="section-box mt-4" style="border-left: 6px solid #dc3545;">
+            <h4 class="fw-bold text-danger">
+                <span class="material-icons text-danger heading-icon">warning</span>
+                Important Warnings
+            </h4>
+            <ul class="mt-3 text-danger">
+                <li>Switching browser tabs will be recorded.</li>
+                <li>Using multiple devices will auto-terminate your exam.</li>
+                <li>Any cheating attempt will result in disqualification.</li>
+                <li>Your screen, webcam, and microphone are monitored.</li>
+            </ul>
+        </div>
+
+        <!-- Features -->
+        <div class="section-box mt-4">
+           <h4 class="fw-bold text-primary" style="border-bottom: 3px solid #0d6efd; display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-primary heading-icon">auto_awesome</span>
+            Portal Features
+        </h4>
+
+            <ul class="mt-3">
+                <li>AI Proctoring (Face Detection, Voice Tracking)</li>
+                <li>Auto-Save Answers Every 10 Seconds</li>
+                <li>Secure Encrypted Communication</li>
+                <li>Instant Result Generation (if enabled)</li>
+                <li>Mobile & Desktop Friendly</li>
+            </ul>
+        </div>
+
+        <!-- Cheating -->
+        <div class="section-box mt-4" style="border-left: 6px solid #ff8800;">
+           <h4 class="fw-bold text-warning" style="border-bottom: 3px solid #ffc107; display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-warning heading-icon">shield</span>
+            If You Attempt to Cheat
+        </h4>
+
+            <ul class="mt-3">
+                <li>Multiple alerts will be sent to the proctor.</li>
+                <li>Your exam may be paused or terminated.</li>
+                <li>An incident report will be generated.</li>
+                <li>You may get <strong>0 marks</strong> for the entire exam.</li>
+            </ul>
+        </div>
+
+        <!-- Tech Used -->
+        <div class="section-box mt-4">
+           <h4 class="fw-bold text-primary" style="border-bottom: 3px solid #0d6efd; display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-primary heading-icon">memory</span>
+            Technology Used
+        </h4>
+
+            <ul class="mt-3">
+                <li>Python & Django Backend</li>
+                <li>OpenCV AI Face Detection</li>
+                <li>MediaPipe / TensorFlow Lite Tracking</li>
+                <li>Bootstrap 5 & Responsive UI</li>
+                <li>WebRTC-based Camera Stream</li>
+            </ul>
+        </div>
+
+        <!-- Checklist -->
+        <div class="section-box mt-4">
+          <h4 class="fw-bold text-success" style="border-bottom: 3px solid #198754; display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-success heading-icon">check_circle</span>
+            Pre-Exam Checklist
+        </h4>
+
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <ul>
+                        <li>✔ Laptop/PC charged.</li>
+                        <li>✔ Camera & mic working.</li>
+                        <li>✔ No background disturbances.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul>
+                        <li>✔ Strong internet connection.</li>
+                        <li>✔ ID card ready.</li>
+                        <li>✔ Latest Chrome/Edge browser.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support -->
+        <div class="section-box mt-4">
+           <h4 class="fw-bold text-primary" style="border-bottom: 3px solid #0d6efd; display: inline-block; padding-bottom: 4px;">
+            <span class="material-icons text-primary heading-icon">headset_mic</span>
+            Need Help?
+        </h4>
+
+            <p class="mt-2 text-muted">If you face any technical issues during the exam:</p>
+            <ul>
+                <li>Email: support@examportal.com</li>
+                <li>Helpdesk: +91 98765 43210</li>
+                <li>Live Chat available on the dashboard</li>
+            </ul>
+        </div>
+
+        <!-- Proceed Button -->
+        <div class="text-center mt-5">
+            <a href="{% url 'login' %}" 
+               class="btn btn-primary px-4 py-2 fw-bold"
+               style="border-radius: 10px; font-size: 18px;">
+                Proceed to Login 
+                <span class="material-icons heading-icon">arrow_forward</span>
+            </a>
+        </div>
+
+     <p class="mt-4 text-center small" 
+   style="
+        display: inline-block;
+        padding: 8px 15px;
+        border: 2px solid #0d6efd;
+        border-radius: 12px;
+        background: rgba(13, 110, 253, 0.1);
+        color: #fd0df9;
+        font-weight: 500;
+   ">
+    © 2025 Online Examination Portal — Secure Proctored Exam System
+</p>
+
+    </div>
+</div>
+
+{% endblock %}
