@@ -9,11 +9,13 @@
 
     <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <!-- GOOGLE FONT -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- ICONS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
     <!-- CUSTOM CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
@@ -24,8 +26,8 @@
         }
 
         /* ================= NAVBAR ================= */
-       .navbar-advanced {
-            background: linear-gradient(135deg, #6a11cb, #2575fc); 
+        .navbar-advanced {
+            background: linear-gradient(135deg, #db18bb, #18f0f0);
             color: #940808;
             backdrop-filter: blur(10px);
             padding: 17px 0;
@@ -36,12 +38,11 @@
             transition: 0.3s ease;
         }
 
-
         .navbar-brand {
             font-size: 30px;
             font-weight: 700;
-            letter-spacing: -0.5px;
             color: #f2f3f5 !important;
+            letter-spacing: -0.5px;
         }
 
         .navbar-brand:hover {
@@ -76,10 +77,24 @@
             animation: fadeIn 0.4s ease-in-out;
         }
 
-        /* Fade-in Animation */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* NEON Hover */
+        footer a:hover {
+            padding-left: 4px;
+            transition: 0.2s ease;
+            color: #fff;
+            text-shadow: 0 0 12px white;
         }
     </style>
 </head>
@@ -97,16 +112,16 @@
             <div class="d-flex align-items-center gap-3">
 
                 {% if user.is_authenticated %}
-                    <span class="nav-user">
-                        <i class="bi bi-person-circle me-1"></i> Hi, {{ user.username }}
-                    </span>
-                    <a class="btn btn-outline-secondary btn-nav" href="{% url 'logout' %}">
-                        <i class="bi bi-box-arrow-right me-1"></i> Logout
-                    </a>
+                <span class="nav-user">
+                    <i class="bi bi-person-circle me-1"></i> Hi, {{ user.username }}
+                </span>
+                <a class="btn btn-outline-secondary btn-nav" href="{% url 'logout' %}">
+                    <i class="bi bi-box-arrow-right me-1"></i> Logout
+                </a>
                 {% else %}
-                    <a class="btn btn-primary btn-nav" href="{% url 'login' %}">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Login
-                    </a>
+                <a class="btn btn-primary btn-nav" href="{% url 'login' %}">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                </a>
                 {% endif %}
 
             </div>
@@ -118,6 +133,86 @@
     <main class="container content-wrapper">
         {% block content %}{% endblock %}
     </main>
+
+
+    <!-- ======================= ADVANCED EXAMPRO FOOTER ======================= -->
+    <footer style="
+        background: linear-gradient(135deg, #db18bb, #18f0f0);
+        padding: 45px 0 25px;
+        color: white;
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+        box-shadow: 0 -4px 25px rgba(0,0,0,0.15);
+        margin-top: 60px;
+    ">
+        <div class="container">
+
+            <div class="row text-center text-md-start">
+
+                <!-- BRAND -->
+                <div class="col-md-4 mb-4">
+                    <h3 class="fw-bold mb-3" style="letter-spacing: -0.5px;">
+                        ExamPro <i class="bi bi-mortarboard-fill"></i>
+                    </h3>
+                    <p style="opacity: 0.9;">
+                        Smarter Online Exam Management — Secure, Fast & AI-Ready.
+                    </p>
+                </div>
+
+                <!-- QUICK LINKS -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled" style="opacity: 0.9;">
+                        <li class="mb-2">
+                            <a href="{% url 'dashboard' %}" class="text-white text-decoration-none">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-white text-decoration-none">
+                                <i class="bi bi-journal-text me-1"></i> Exams
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-white text-decoration-none">
+                                <i class="bi bi-bar-chart-line me-1"></i> Results
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-white text-decoration-none">
+                                <i class="bi bi-people-fill me-1"></i> Students
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <p class="mb-2">
+                        <i class="bi bi-envelope-fill me-2"></i> support@exampro.com
+                    </p>
+                    <p class="mb-2">
+                        <i class="bi bi-phone-fill me-2"></i> +91 98765 43210
+                    </p>
+                    <p class="mb-2">
+                        <i class="bi bi-geo-alt-fill me-2"></i> Thenkasi, India
+                    </p>
+                </div>
+
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.3);">
+
+            <div class="text-center mt-3">
+                <p class="mb-0" style="opacity: 0.85; font-weight: 500;">
+                    © {{ now|date:"Y" }} ExamPro — All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
 
     <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

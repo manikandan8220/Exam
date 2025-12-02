@@ -64,10 +64,10 @@
     background: #f8f9fa;
     padding: 18px;
     border-radius: 12px;
-    border-left: 5px solid #0d6efd;
+    border-left: 5px solid #0dfdc9;
 }
 
-.stats-box strong { color: #0d6efd; }
+.stats-box strong { color: #fd990d; }
 
 .share-btn {
     border-radius: 50px;
@@ -79,7 +79,7 @@
     <div class="result-card">
 
         <h2 class="mb-3 fw-bold">
-            📊 Exam Result – <span class="text-primary">{{ result.exam.title }}</span>
+            📊 Exam Result – <span class="text-success">{{ result.exam.title }}</span>
         </h2>
 
         <hr>
@@ -122,7 +122,7 @@
         </div>
 
         <div class="mt-4 d-flex flex-wrap gap-3">
-            <a href="{% url 'dashboard' %}" class="btn btn-primary px-4">⬅ Back to Dashboard</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-warning px-4">⬅ Back to Dashboard</a>
 
             <a href="{% url 'exam_start' result.exam.id %}" class="btn btn-outline-secondary px-4">🔁 Retake Exam</a>
 
